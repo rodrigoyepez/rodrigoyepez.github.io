@@ -1,0 +1,72 @@
+/* Cobalt Monograph design tokens. */
+:root {
+  color-scheme: only light; /* opts out of browsers' automatic dark mode */
+  --bg-page: #F6F3EC;
+  --bg-surface: #FAF8F3;
+  --bg-surface-strong: #ECE6DA;
+  --bg-cobalt: #072AC8;
+  --bg-cobalt-deep: #051C70;
+  --bg-header-glass: rgba(7, 42, 200, 0.96);
+  --ink-primary: #0B1120;
+  --ink-secondary: #333F54;
+  --ink-muted: #526078;
+  --accent: #072AC8;
+  --accent-hover: #051C70;
+  --on-cobalt-primary: #FFFFFF;
+  --on-cobalt-secondary: #C3D5FF;
+  --on-cobalt-muted: #94B3FF;
+  --line-subtle: rgba(11, 28, 86, 0.14);
+  --line-strong: rgba(11, 28, 86, 0.30);
+  --line-accent: rgba(7, 42, 200, 0.38);
+  --grid-dashed-cobalt: rgba(255, 255, 255, 0.16);
+  --grid-dashed-paper: rgba(7, 42, 200, 0.14);
+  --focus-ring: #072AC8;
+  --selection-bg: rgba(7, 42, 200, 0.18);
+  --status-dot: #2A8F58;
+  --ok: #1F7A48;
+  --warn: #B45309;
+  --drift: #B91C1C;
+  --band: rgba(7, 42, 200, 0.15);
+
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-editorial: 'Source Serif 4', Georgia, serif;
+  --font-geometric: 'Jost', Futura, 'Century Gothic', sans-serif;
+  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* weight size/line-height, ready to prefix a font-family */
+  --type-hero-display: 400 clamp(3.25rem, 6.8vw, 5.5rem)/0.96;
+  --type-resume-name: 400 clamp(2.85rem, 6.4vw, 4.75rem)/0.96;
+  --type-section-h2: 400 clamp(1.85rem, 3.2vw, 2.5rem)/1.08;
+  --type-entry-title: 500 1.375rem/1.2;
+  --type-subtitle: 400 clamp(1.125rem, 1.9vw, 1.4375rem)/1.32;
+  --type-body: 400 1rem/1.62;
+  --type-body-sm: 400 0.9375rem/1.56;
+  --type-meta: 500 0.875rem/1.45;
+  --type-mono-label: 500 0.75rem/1.35;
+  --type-mono-date: 400 0.78125rem/1.4;
+  --type-mono-tag: 400 0.71875rem/1.2;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --container: 72rem;
+  --resume-max: 56rem;
+  --header-h: 64px;
+  --rail: 9.5rem;
+  --gutter: 1.5rem;
+  --radius: 2px;
+  --fast: 150ms;
+  --base: 220ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
