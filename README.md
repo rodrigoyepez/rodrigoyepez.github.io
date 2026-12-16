@@ -8,7 +8,7 @@ Personal site of Rodrigo Yepez-Lopez. Static HTML, CSS, and ES modules with no b
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. Use a server rather than opening the files directly: the pages use root-relative paths and the hero shader reads image pixels.
+Open <http://localhost:8000>. Use a server rather than opening the files directly: the pages use root-relative paths and JavaScript modules.
 
 ## Pages
 
@@ -30,7 +30,6 @@ The header, footer, and command palette markup are repeated in each page. A chan
 - `site.js`: copy and print buttons.
 - `cmdk.js`: command palette on `⌘K`, `Ctrl+K`, or `/`.
 - `ddm-demo.js`: the Drift Detection Method running on a synthetic error stream, drawn with Canvas2D.
-- `bayer-horizon.js`: 8×8 Bayer ordered dither of the hero artwork.
 
 The four scripts total under 12 KB uncompressed.
 

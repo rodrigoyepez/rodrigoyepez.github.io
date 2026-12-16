@@ -239,7 +239,7 @@ strong { font-weight: 600; color: var(--ink-primary); }
 /* Touch screens: Apple's 44px minimum target */
 @media (pointer: coarse) {
   .icon-btn, .menu-btn { width: 44px; height: 44px; }
-  .btn, .actions .btn, .ex-controls .btn, .row-foot .btn-line, .bayer-btn { min-height: 44px !important; /* beats page-level sizes loaded later */ }
+  .btn, .actions .btn, .ex-controls .btn, .row-foot .btn-line { min-height: 44px !important; /* beats page-level sizes loaded later */ }
   .icon-only-sm { min-width: 44px; }
   .rail .link, .row-foot .link, .row-head .link, .rp-links .link, .chapter-links .link { display: inline-flex; align-items: center; min-height: 44px !important; }
   .foot-cols a, .rp-contact a { display: inline-flex; align-items: center; min-height: 44px; }

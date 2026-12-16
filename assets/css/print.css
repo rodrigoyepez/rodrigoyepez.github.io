@@ -9,7 +9,7 @@
   --type-entry-title: 500 11.5pt/1.2; --type-mono-date: 400 8pt/1.35; --type-mono-tag: 400 7pt/1.2;
 }
 body { display: block; font-size: 9.5pt; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.site-header, .site-footer, .skip-link, .plate, .horizon, .blueprint, .cmdk, .btn, .bayer-btn, .chapter-bar button { display: none !important; }
+.site-header, .site-footer, .skip-link, .plate, .horizon, .blueprint, .cmdk, .btn, .chapter-bar button { display: none !important; }
 .hero-cobalt, .page-hero { min-height: 0; padding: 0; background: none; }
 .hero-cobalt h1, .page-hero h1 { color: #111; }
 .hero-cobalt .wrap { animation: none; }
