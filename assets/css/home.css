@@ -1,0 +1,160 @@
+/* Homepage hero, #about sheet, live exhibit; /work/ spec blocks. */
+.hero-cobalt {
+  position: relative; overflow: hidden; color: #FFF;
+  background: linear-gradient(180deg, #072AC8 0%, #092CC8 100%);
+  /* Fills the first screen. The 46vw floor keeps the plume clear of the headline on wide, short windows. */
+  min-height: max(560px, calc(100svh - var(--header-h) - 1px), 46vw);
+}
+.hero-cobalt .wrap { position: relative; z-index: 2; padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+.hero-cobalt .horizon { top: 0; }
+.hero-cobalt .horizon img { object-position: 50% 100%; }
+.hero-cobalt .horizon canvas { display: none; width: 100%; height: 100%; image-rendering: pixelated; }
+.is-bayer img { display: none; }
+.hero-cobalt .is-bayer canvas { display: block; }
+/* The first column line starts below the headline, so it never crosses type. */
+.hero-cobalt .blueprint::before { top: 62%; }
+.eyebrow { font: 500 0.75rem/1.6 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-cobalt-muted); }
+.hero-cobalt h1 { margin-top: 1.1rem; font: var(--type-hero-display) var(--font-display); letter-spacing: -0.03em; color: #FFF; }
+.hero-cobalt h1 span { display: block; margin-top: 0.35em; max-width: 15em; font-size: clamp(1.6rem, 2.7vw, 2.35rem); text-wrap: wrap; line-height: 1.08; letter-spacing: -0.015em; color: var(--on-cobalt-secondary); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.bayer-btn {
+  position: absolute; right: max(var(--gutter), env(safe-area-inset-right)); bottom: 1rem; z-index: 3;
+  min-height: 32px; padding: 0 0.65rem; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius);
+  background: rgba(5, 28, 112, 0.88); color: rgba(255, 255, 255, 0.86); font: 400 0.6875rem/1 var(--font-mono);
+}
+.bayer-btn:hover { color: #FFF; border-color: #FFF; }
+@media (max-width: 479px) { .eyebrow { letter-spacing: 0.04em; } }
+@media (max-width: 959px) {
+  .hero-cobalt { min-height: calc(100svh - var(--header-h) - 1px); padding-bottom: max(38vw, 235px, 35svh); }
+  .hero-cobalt .horizon { top: auto; height: max(56.25vw, 350px, 55svh); }
+  .hero-cobalt .horizon img { object-position: 62% 100%; }
+}
+
+/* Scroll-driven hero: the volcano rises toward you while the headline sinks and fades.
+   Browsers without scroll timelines, and anyone who prefers reduced motion, get the still hero. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-cobalt .horizon, .hero-cobalt .wrap, .hero-cobalt .blueprint {
+      animation: hero-art linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+    .hero-cobalt .horizon { transform-origin: 66% 100%; }
+    .hero-cobalt .wrap { animation-name: hero-copy; animation-range: 0 42svh; }
+    .hero-cobalt .blueprint { animation-name: hero-grid; animation-range: 0 42svh; }
+  }
+}
+@keyframes hero-art { to { transform: translateY(9%) scale(1.22); } }
+@keyframes hero-copy { 20% { opacity: 1; } to { opacity: 0; transform: translateY(5rem); } }
+@keyframes hero-grid { to { opacity: 0; } }
+
+/* First-visit intro, 2.4s: guides, ridgeline and outlined type are drafted, then inked in.
+   Runs on the hero's inner pieces, so it never competes with the scroll animation above. */
+.draft { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    --inout: cubic-bezier(0.76, 0, 0.24, 1);
+    --draft: #C3D5FF;
+  }
+  .intro .hero-cobalt .horizon { container-type: size; }
+  .intro .hero-cobalt picture img { animation: ink 0.87s 1.27s var(--inout) backwards; }
+  /* Same box as the cropped artwork, so the lines land on the ridges. */
+  .intro .draft {
+    --w: max(100cqw, 177.78cqh);
+    display: block; position: absolute; bottom: 0; left: calc((100cqw - var(--w)) * 0.5); width: var(--w); max-width: none; height: auto; aspect-ratio: 16 / 9;
+    fill: none; stroke: var(--draft); stroke-width: 1.4; pointer-events: none; animation: draft-out 0.47s 1.93s both;
+  }
+  .draft [pathLength] { stroke-dasharray: 1; animation: draw 1s var(--inout) both; }
+  .draft .thin { stroke-opacity: 0.5; stroke-width: 0.8; }
+  .draft .d1 { animation-delay: 0.23s; }
+  .draft .d2 { animation-delay: 0.4s; }
+  .draft .d3 { animation-delay: 0.57s; }
+  .draft text { fill: var(--draft); stroke: none; font: 400 11px var(--font-mono); animation: intro-fade 0.2s 0.87s both; }
+  .intro .eyebrow { animation: wipe 0.67s 0.13s steps(40) backwards; }
+  /* Safari only animates the stroke's colour, so its width is fixed here. */
+  .intro .hero-cobalt h1 { -webkit-text-stroke: 1px transparent; animation: wipe 0.8s 0.33s var(--inout) backwards, ink-type 0.73s 1.27s backwards; }
+  .intro .hero-cobalt h1 span { -webkit-text-stroke-width: 0.5px; animation: wipe 0.8s 0.53s var(--inout) backwards, ink-type 0.73s 1.4s backwards; }
+  .intro .hero-cta, .intro .bayer-btn { animation: intro-fade 0.4s 1.8s backwards; }
+  @media (max-width: 959px) { .intro .draft { left: calc((100cqw - var(--w)) * 0.62); } }
+  @supports (animation-timeline: scroll()) {
+    .intro .hero-cobalt .blueprint {
+      animation: plumb 0.67s var(--inout) backwards, hero-grid linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0 42svh;
+    }
+  }
+}
+@keyframes ink { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes plumb { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes wipe { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes draft-out { to { opacity: 0; } }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes ink-type { from { color: transparent; -webkit-text-stroke-color: var(--draft); } to { -webkit-text-stroke-color: transparent; } }
+
+/* #about chapter sheet */
+.chapter { border-block: 1px solid var(--line-accent); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.chapter + .section { border-top: 0; }
+.chapter-bar { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; border-bottom: 1px solid var(--line-accent); font: 500 0.75rem/1.35 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-primary); }
+.chapter-bar::before { content: ""; width: 8px; height: 8px; background: var(--accent); flex: none; }
+.chapter-bar .mono { margin-left: auto; font-size: 0.75rem; white-space: nowrap; }
+.chapter-bar button { min-height: 44px; margin-left: 0.6rem; text-align: right; letter-spacing: inherit; text-transform: inherit; white-space: nowrap; }
+.chapter-bar button:hover { color: var(--accent); }
+@media (max-width: 479px) { .chapter-bar, .chapter-bar .mono { font-size: 0.6875rem; letter-spacing: 0; } .chapter-bar button { margin-left: 0.2rem; } }
+.chapter-title { margin: clamp(2rem, 4.5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); font: 400 clamp(2.75rem, 5.8vw, 4.25rem)/1.02 var(--font-display); letter-spacing: -0.03em; }
+.chapter-title em { color: var(--accent); }
+.chapter-grid { display: grid; gap: 2.5rem; }
+.chapter-lead { font: 400 clamp(1.25rem, 2vw, 1.55rem)/1.32 var(--font-editorial); letter-spacing: -0.01em; color: var(--ink-primary); }
+.chapter-copy p + p { margin-top: 1.1rem; line-height: 1.65; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line-subtle); }
+.chapter-links .link { display: inline-flex; align-items: center; min-height: 36px; font-weight: 500; }
+/* Portrait-friendly crop: swap the file, keep the frame. */
+.chapter .plate img { object-position: 50% 25%; }
+@media (max-width: 767px) { .chapter figure { max-width: 340px; } }
+@media (min-width: 768px) { .chapter-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem; } .chapter figure { max-width: 360px; width: 100%; justify-self: end; } }
+
+/* Live exhibit */
+.exhibit { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-surface); min-width: 0; }
+.exhibit > * + * { border-top: 1px solid var(--line-subtle); }
+.ex-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; padding: 1rem 1.15rem; }
+.ex-head h3 { font: 500 1.2rem/1.2 var(--font-editorial); }
+.ex-head .link { display: inline-block; margin-top: 0.25rem; font-size: 0.875rem; }
+.pill { padding: 0.45rem 0.65rem; border: 1px solid currentColor; border-radius: var(--radius); font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.04em; white-space: nowrap; color: var(--ok); }
+.pill::before { content: "●\00a0"; }
+.pill[data-state="WARNING"] { color: var(--warn); }
+.pill[data-state="WARNING"]::before { content: "▲\00a0"; }
+.pill[data-state^="DRIFT"] { color: var(--drift); }
+.pill[data-state^="DRIFT"]::before { content: "■\00a0"; }
+.ex-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.85rem 1.15rem; }
+.ex-controls .btn { min-height: 40px; font-size: 0.875rem; padding-inline: 0.9rem; }
+.ex-controls [data-ddm="pause"] { min-width: 5.5rem; }
+.ex-chart { padding: 0.75rem 0.75rem 0.5rem; }
+.ex-chart canvas { width: 100%; height: 260px; }
+.ex-code { padding: 1rem 1.15rem; max-height: 420px; overflow: auto; font: 400 0.8125rem/1.6 var(--font-mono); color: var(--ink-primary); tab-size: 2; }
+.ex-stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+.ex-stats div { padding: 0.85rem 1.15rem; }
+.ex-stats div + div { border-left: 1px solid var(--line-subtle); }
+.ex-stats dt { font: var(--type-mono-tag) var(--font-mono); letter-spacing: 0.04em; color: var(--ink-muted); }
+.ex-stats dt i { font-style: normal; text-transform: none; }
+.ex-stats dd { margin-top: 0.35rem; font: 500 1.125rem/1 var(--font-mono); color: var(--ink-primary); }
+.ex-note { margin-top: 0.9rem; max-width: 72ch; font-size: 0.875rem; line-height: 1.55; }
+@media (max-width: 639px) {
+  .ex-stats { grid-template-columns: 1fr 1fr; }
+  .ex-stats div:nth-child(3) { border-left: 0; }
+  .ex-stats div:nth-child(n + 3) { border-top: 1px solid var(--line-subtle); }
+  .ex-chart canvas { height: 230px; }
+}
+
+/* /work/ engineering specification blocks */
+.spec { margin-top: 1rem; border-top: 1px solid var(--line-subtle); }
+.spec > div { display: grid; gap: 0.2rem 1.25rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line-subtle); }
+.spec dt { font: 500 0.75rem/1.65 var(--font-mono); letter-spacing: 0.04em; color: var(--accent); }
+.spec dd { min-width: 0; font-size: 0.9375rem; line-height: 1.56; }
+.spec .flow { font: 400 0.8125rem/1.7 var(--font-mono); color: var(--ink-primary); }
+.spec .outcome { font-weight: 600; color: var(--ink-primary); }
+@media (min-width: 640px) { .spec > div { grid-template-columns: 9rem minmax(0, 1fr); } }
+
+/* /publications/ */
+.authors { margin-top: 0.5rem; font-size: 0.9375rem; }
+.venue { margin-top: 0.15rem; font-size: 0.875rem; color: var(--ink-muted); }
+.row-foot .btn-line { min-height: 36px; padding-inline: 0.8rem; font-size: 0.875rem; }

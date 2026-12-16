@@ -1,0 +1,38 @@
+/* Loaded with media="print". A plain archival palette. */
+@page { size: letter; margin: 0.45in 0.55in; }
+:root {
+  color-scheme: light;
+  --bg-page: #FFFFFF; --bg-surface: #FFFFFF;
+  --ink-primary: #111111; --ink-secondary: #2A2E35; --ink-muted: #4B5262;
+  --accent: #072AC8; --line-subtle: #CBD2E0; --line-strong: #CBD2E0; --line-accent: #9DACE2;
+  --on-cobalt-primary: #111111; --on-cobalt-secondary: #2A2E35; --on-cobalt-muted: #4B5262;
+  --type-entry-title: 500 11.5pt/1.2; --type-mono-date: 400 8pt/1.35; --type-mono-tag: 400 7pt/1.2;
+}
+body { display: block; font-size: 9.5pt; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.site-header, .site-footer, .skip-link, .plate, .horizon, .blueprint, .cmdk, .btn, .bayer-btn, .chapter-bar button { display: none !important; }
+.hero-cobalt, .page-hero { min-height: 0; padding: 0; background: none; }
+.hero-cobalt h1, .page-hero h1 { color: #111; }
+.hero-cobalt .wrap { animation: none; }
+
+.resume-doc { max-width: none; padding: 0; }
+.rp-intro { display: block; padding-bottom: 8pt; }
+.rp-intro h1 { font-size: 27pt; }
+.rp-sub { margin-top: 3pt; font-size: 11.5pt; }
+.rp-status, .rp-contact { margin-top: 3pt; font-size: 9pt; }
+.rp-contact a { font-size: 9pt; padding: 0; }
+.rp-section { display: grid; grid-template-columns: 1.05in minmax(0, 1fr); gap: 0; padding: 8pt 0; }
+.rp-label { font-size: 7.5pt; letter-spacing: 0.1em; padding-top: 2pt; break-after: avoid; }
+.rp-entry { break-inside: avoid; }
+.rp-entry + .rp-entry { margin-top: 8pt; }
+.rp-entry-head { grid-template-columns: minmax(0, 1fr) auto; break-after: avoid; }
+.rp-role { margin-top: 1pt; font-size: 9pt; }
+.rp-list { margin-top: 2pt; }
+.rp-list li + li { margin-top: 1.5pt; }
+.rp-text { margin-top: 2pt; }
+.rp-links .link { min-height: 0; font-size: 8.5pt; }
+.rp-entry .tags { display: none; }
+.rp-pub.rp-entry + .rp-pub { margin-top: 5pt; }
+.rp-pub .rp-entry-title { font-size: 10pt; }
+.rp-pub p { margin-top: 1pt; font-size: 8.5pt; }
+.rp-defs { grid-template-columns: 1.25in minmax(0, 1fr); gap: 2pt 10pt; }
+.rp-defs dd + dt { margin-top: 0; }
